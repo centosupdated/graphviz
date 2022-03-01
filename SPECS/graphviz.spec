@@ -68,7 +68,7 @@
 Name:			graphviz
 Summary:		Graph Visualization Tools
 Version:		2.44.0
-Release:		24%{?dist}
+Release:		25%{?dist}
 License:		EPL-1.0
 URL:			http://www.graphviz.org/
 Source0:		https://gitlab.com/%{name}/%{name}/-/archive/%{version}/%{name}-%{version}.tar.bz2
@@ -78,6 +78,7 @@ Patch1:			graphviz-2.42.2-coverity-scan-fixes.patch
 # rhbz#1612692, https://gitlab.com/graphviz/graphviz/-/merge_requests/1367
 Patch2:			graphviz-2.44.0-man-fix.patch
 Patch3:			graphviz-2.44.0-CVE-2020-18032.patch
+Patch4:			graphviz-2.44.0-gvpack-neato-static.patch
 BuildRequires:		gcc-g++
 BuildRequires:		zlib-devel, libpng-devel, libjpeg-devel, expat-devel, freetype-devel >= 2
 BuildRequires:		ksh, bison, m4, flex, tk-devel, tcl-devel >= 8.3, swig, sed
@@ -300,6 +301,7 @@ Various tcl packages (extensions) for the graphviz tools.
 %patch1 -p1 -b .coverity-scan-fixes
 %patch2 -p1 -b .man-fix
 %patch3 -p1 -b .CVE-2020-18032
+%patch4 -p1 -b .gvpack-neato-static
 
 # Attempt to fix rpmlint warnings about executable sources
 find -type f -regex '.*\.\(c\|h\)$' -exec chmod a-x {} ';'
@@ -604,6 +606,10 @@ php --no-php-ini \
 %{_mandir}/man3/*.3tcl*
 
 %changelog
+* Thu Jan 20 2022 Jaroslav Škarvada <jskarvad@redhat.com> - 2.44.0-25
+- Fixed gvpack to run
+  Resolves: rhbz#2029565
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.44.0-24
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
